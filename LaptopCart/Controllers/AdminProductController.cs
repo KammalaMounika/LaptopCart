@@ -68,7 +68,7 @@ namespace LaptopCart.Controllers
                 // Update product in DB
                 _context.Update(product);
                 await _context.SaveChangesAsync();
-
+                TempData["success"] = "Record updated successfully";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -127,6 +127,7 @@ namespace LaptopCart.Controllers
             {
                 _context.Products.Add(product);
                 await _context.SaveChangesAsync();
+                TempData["success"] = "Record Inserted successfully";
                 return RedirectToAction("Index");
             }
             else
@@ -170,6 +171,7 @@ namespace LaptopCart.Controllers
                 _context.Products.Remove(product);
                 await _context.SaveChangesAsync();
             }
+            TempData["success"] = "Record Deleted successfully";
             return RedirectToAction(nameof(Index));
         }
     }
